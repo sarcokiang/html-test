@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math & Dark - Glowing Acrylic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #151520;
+            --bg-acrylic: rgba(30, 30, 45, 0.7);
+            --text-primary: #f0f0ff;
+            --text-secondary: #b0b0d0;
+            --accent-1: #6a11cb;
+            --accent-2: #2575fc;
+            --accent-glow: rgba(106, 17, 203, 0.4);
+            --accent-glow-2: rgba(37, 117, 252, 0.4);
+            --border-light: rgba(255, 255, 255, 0.1);
+            --border-glow: rgba(106, 17, 203, 0.6);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --shadow-glow: 0 0 20px var(--accent-glow);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(106, 17, 203, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(37, 117, 252, 0.05) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 0;
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+            background: var(--bg-acrylic);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 16px;
+            right: 16px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            border-radius: 2px;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2), #00d2ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px var(--accent-glow);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 32px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 0 25px var(--accent-glow);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 35px var(--accent-glow-2);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Math Cards */
+        .math-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            border-radius: 3px;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .math-card {
+            background: var(--bg-acrylic);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .math-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+
+        .math-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 30px var(--accent-glow);
+            border-color: var(--border-glow);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .math-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .math-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .formula {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            border-left: 3px solid var(--accent-1);
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+            color: #a0e7ff;
+            overflow-x: auto;
+        }
+
+        /* Visualization */
+        .visualization {
+            padding: 4rem 0;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            margin: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visualization::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .vis-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .canvas-container {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            background: rgba(10, 10, 20, 0.5);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        #mathCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .control-btn {
+            padding: 10px 20px;
+            background: var(--bg-acrylic);
+            border: 1px solid var(--border-light);
+            color: var(--text-primary);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .control-btn:hover {
+            background: rgba(106, 17, 203, 0.2);
+            border-color: var(--accent-1);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border-light);
+            background: var(--bg-acrylic);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--bg-secondary);
+            border-radius: 50%;
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(106, 17, 203, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--accent-1), var(--accent-2));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(var(--accent-2), var(--accent-1));
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-infinity"></i>
+                    <span>MathDark</span>
+                </div>
+                <nav class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#math">Mathematics</a>
+                    <a href="#visual">Visualizations</a>
+                    <a href="#about">About</a>
+                </nav>
+            </div>
+        </header>
+
+        <section class="hero" id="home">
+            <h1>Where Mathematics Meets Dark Aesthetics</h1>
+            <p>Explore the beauty of mathematical concepts through glowing gradients, acrylic effects, and interactive visualizations. Dive into formulas, geometries, and fractals in a dark-themed immersive experience.</p>
+            <button class="cta-button" id="exploreBtn">
+                <i class="fas fa-rocket"></i> Start Exploration
+            </button>
+        </section>
+
+        <section class="math-section" id="math">
+            <h2 class="section-title">Mathematical Concepts</h2>
+            <div class="cards-container">
+                <div class="math-card">
+                    <div class="card-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Calculus</h3>
+                    <p>The mathematical study of continuous change, with derivatives and integrals as fundamental tools.</p>
+                    <div class="formula">
+                        ∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) - F(a)
+                    </div>
+                    <p>Fundamental Theorem of Calculus connecting differentiation and integration.</p>
+                </div>
+
+                <div class="math-card">
+                    <div class="card-icon">
+                        <i class="fas fa-shapes"></i>
+                    </div>
+                    <h3>Geometry</h3>
+                    <p>The study of shapes, sizes, relative positions, and properties of space.</p>
+                    <div class="formula">
+                        A = πr², C = 2πr
+                    </div>
+                    <p>Circle area and circumference formulas, fundamental to Euclidean geometry.</p>
+                </div>
+
+                <div class="math-card">
+                    <div class="card-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3>Fractals</h3>
+                    <p>Infinitely complex patterns that are self-similar across different scales.</p>
+                    <div class="formula">
+                        z<sub>n+1</sub> = z<sub>n</sub>² + c
+                    </div>
+                    <p>Mandelbrot set formula, generating one of the most famous fractals.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="visualization" id="visual">
+            <div class="vis-content">
+                <h2 class="section-title">Interactive Visualization</h2>
+                <p style="text-align: center; color: var(--text-secondary); max-width: 800px; margin-bottom: 2rem;">
+                    Watch mathematical functions come to life. This interactive canvas visualizes sine waves with adjustable parameters.
+                </p>
+                <div class="canvas-container">
+                    <canvas id="mathCanvas"></canvas>
+                </div>
+                <div class="controls">
+                    <button class="control-btn" id="wave1">Sine Wave</button>
+                    <button class="control-btn" id="wave2">Cosine Wave</button>
+                    <button class="control-btn" id="wave3">Combined Waves</button>
+                    <button class="control-btn" id="wave4">Fractal Pattern</button>
+                    <button class="control-btn" id="reset">Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <footer id="about">
+            <div class="footer-content">
+                <div class="footer-logo">MathDark</div>
+                <p class="footer-text">
+                    A creative exploration of mathematics through dark aesthetics, glowing gradients, and acrylic visual effects.
+                    This project demonstrates how mathematical concepts can be presented in visually engaging ways.
+                </p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-codepen"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Canvas visualization
+        const canvas = document.getElementById('mathCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Set canvas dimensions
+        function resizeCanvas() {
+            canvas.width = canvas.clientWidth;
+            canvas.height = canvas.clientHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Visualization state
+        let visualizationType = 'sine';
+        let time = 0;
+        let amplitude = 80;
+        let frequency = 0.03;
+        let phase = 0;
+
+        // Colors for visualization
+        const waveColor1 = 'rgba(106, 17, 203, 0.8)';
+        const waveColor2 = 'rgba(37, 117, 252, 0.8)';
+        const glowColor = 'rgba(106, 17, 203, 0.2)';
+        const gridColor = 'rgba(255, 255, 255, 0.05)';
+
+        // Draw grid
+        function drawGrid() {
+            ctx.strokeStyle = gridColor;
+            ctx.lineWidth = 1;
+
+            // Vertical lines
+            for (let x = 0; x <= canvas.width; x += 50) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+
+            // Horizontal lines
+            for (let y = 0; y <= canvas.height; y += 50) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+
+            // Center axes
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(canvas.width / 2, 0);
+            ctx.lineTo(canvas.width / 2, canvas.height);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height / 2);
+            ctx.lineTo(canvas.width, canvas.height / 2);
+            ctx.stroke();
+        }
+
+        // Draw sine wave
+        function drawSineWave() {
+            ctx.beginPath();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = waveColor1;
+
+            for (let x = 0; x < canvas.width; x++) {
+                const y = canvas.height / 2 +
+                    Math.sin(x * frequency + time + phase) * amplitude +
+                    Math.sin(x * frequency * 0.5 + time * 1.5) * amplitude * 0.3;
+
+                if (x === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+
+            ctx.stroke();
+
+            // Add glow effect
+            ctx.shadowColor = waveColor1;
+            ctx.shadowBlur = 15;
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+        }
+
+        // Draw cosine wave
+        function drawCosineWave() {
+            ctx.beginPath();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = waveColor2;
+
+            for (let x = 0; x < canvas.width; x++) {
+                const y = canvas.height / 2 +
+                    Math.cos(x * frequency * 1.2 + time + phase) * amplitude * 0.8 +
+                    Math.cos(x * frequency * 0.7 + time * 0.8) * amplitude * 0.4;
+
+                if (x === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+
+            ctx.stroke();
+
+            // Add glow effect
+            ctx.shadowColor = waveColor2;
+            ctx.shadowBlur = 15;
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+        }
+
+        // Draw combined waves
+        function drawCombinedWaves() {
+            drawSineWave();
+            drawCosineWave();
+
+            // Draw interference pattern
+            ctx.beginPath();
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+
+            for (let x = 0; x < canvas.width; x += 5) {
+                const y1 = canvas.height / 2 +
+                    Math.sin(x * frequency + time + phase) * amplitude;
+                const y2 = canvas.height / 2 +
+                    Math.cos(x * frequency * 1.2 + time + phase) * amplitude * 0.8;
+
+                ctx.moveTo(x, y1);
+                ctx.lineTo(x, y2);
+            }
+
+            ctx.stroke();
+        }
+
+        // Draw fractal pattern
+        function drawFractalPattern() {
+            ctx.strokeStyle = waveColor1;
+            ctx.lineWidth = 1;
+
+            // Simple fractal tree recursion
+            function drawBranch(x, y, length, angle, depth) {
+                if (depth === 0) return;
+
+                const endX = x + length * Math.cos(angle);
+                const endY = y + length * Math.sin(angle);
+
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(endX, endY);
+                ctx.stroke();
+
+                // Add glow for deeper branches
+                if (depth < 3) {
+                    ctx.shadowColor = waveColor1;
+                    ctx.shadowBlur = 5;
+                    ctx.stroke();
+                    ctx.shadowBlur = 0;
+                }
+
+                // Recursive calls for branches
+                drawBranch(endX, endY, length * 0.7, angle - 0.5, depth - 1);
+                drawBranch(endX, endY, length * 0.7, angle + 0.5, depth - 1);
+            }
+
+            // Clear for fractal
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawGrid();
+
+            // Draw multiple trees
+            const treeCount = 5;
+            for (let i = 0; i < treeCount; i++) {
+                const x = (i + 1) * (canvas.width / (treeCount + 1));
+                drawBranch(x, canvas.height, 80, -Math.PI/2, 7);
+            }
+        }
+
+        // Main draw function
+        function draw() {
+            // Clear with slight transparency for trail effect
+            ctx.fillStyle = 'rgba(10, 10, 20, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            drawGrid();
+
+            // Draw selected visualization
+            switch(visualizationType) {
+                case 'sine':
+                    drawSineWave();
+                    break;
+                case 'cosine':
+                    drawCosineWave();
+                    break;
+                case 'combined':
+                    drawCombinedWaves();
+                    break;
+                case 'fractal':
+                    drawFractalPattern();
+                    break;
+            }
+
+            // Update time for animation
+            if (visualizationType !== 'fractal') {
+                time += 0.05;
+                phase += 0.01;
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        // Control button event listeners
+        document.getElementById('wave1').addEventListener('click', () => {
+            visualizationType = 'sine';
+        });
+
+        document.getElementById('wave2').addEventListener('click', () => {
+            visualizationType = 'cosine';
+        });
+
+        document.getElementById('wave3').addEventListener('click', () => {
+            visualizationType = 'combined';
+        });
+
+        document.getElementById('wave4').addEventListener('click', () => {
+            visualizationType = 'fractal';
+        });
+
+        document.getElementById('reset').addEventListener('click', () => {
+            visualizationType = 'sine';
+            time = 0;
+            phase = 0;
+        });
+
+        // Explore button
+        document.getElementById('exploreBtn').addEventListener('click', () => {
+            document.getElementById('math').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Start animation
+        draw();
+
+        // Add interactive particles on click
+        canvas.addEventListener('click', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            // Create particle effect
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const particleSize = Math.random() * 5 + 2;
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 3 + 1;
+                    const distance = Math.random() * 30 + 10;
+
+                    const particleX = x + Math.cos(angle) * distance;
+                    const particleY = y + Math.sin(angle) * distance;
+
+                    ctx.fillStyle = i % 2 === 0 ? waveColor1 : waveColor2;
+                    ctx.beginPath();
+                    ctx.arc(particleX, particleY, particleSize, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Add glow
+                    ctx.shadowColor = i % 2 === 0 ? waveColor1 : waveColor2;
+                    ctx.shadowBlur = 10;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }, i * 50);
+            }
+        });
+    </script>
+</body>
+</html>
